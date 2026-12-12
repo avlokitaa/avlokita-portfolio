@@ -9,6 +9,7 @@
   --color-crimson: #9e1b32;
   --font-display: 'Cinzel', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-poster: 'Anton', Impact, 'Arial Narrow', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
@@ -55,4 +56,13 @@ body { @apply bg-ink text-parchment font-serif text-lg font-medium antialiased; 
 
 @media (prefers-reduced-motion: reduce) {
   .grain, .bar, .tick, .shimmer, .caret { animation: none !important; }
+}
+
+/* Giant condensed name: the portrait shows through the letters (falls back to a navy-to-crimson gradient) */
+.poster-name {
+  font-family: var(--font-poster); text-transform: uppercase; line-height: .9; letter-spacing: .01em; color: transparent;
+  background-image: url('/portrait.jpg'), url('/portrait.png'), linear-gradient(140deg, #122345 15%, #9e1b32 90%);
+  /* Zoom and position the portrait so the face sits inside the letters: tune these two values for your photo */
+  background-size: 170% auto; background-position: 50% 35%;
+  -webkit-background-clip: text; background-clip: text;
 }
