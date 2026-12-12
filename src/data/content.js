@@ -5,6 +5,7 @@ export const profile = {
   email: 'avlokita.pathania@gmail.com', 
   github: 'https://github.com/avlokitaa',
   linkedin: 'https://www.linkedin.com/in/avlokitapathania/',
+  pinterest: 'https://pin.it/3uGczSFWT',
   resume: '/resume.pdf', 
   resumeName: 'Avlokita_Pathania_Resume.pdf',
 }

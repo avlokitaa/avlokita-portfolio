@@ -28,7 +28,16 @@ function Shell() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[95] focus:bg-crimson focus:p-3">Skip to content</a>
       <header className="fixed top-[3px] right-0 left-0 z-[60]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
-          <button type="button" onClick={() => scroll.scrollTo('hero')} className="cursor-pointer font-display text-xl font-black tracking-widest" aria-label="Back to top">A.P.</button>
+          <a
+            href={profile.pinterest}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Pinterest profile"
+            title="Pinterest"
+            className="cursor-pointer font-display text-xl font-black tracking-widest transition hover:text-crimson"
+          >
+            A.P.
+          </a>
           <div className="flex items-center gap-2">
             <a href={profile.resume} download={profile.resumeName} className="cta cta-ghost bg-ink/70 px-3 py-2 backdrop-blur"><Download size={14} /> <span className="hidden sm:inline">Resume PDF</span></a>
             <button type="button" onClick={() => setMenu(true)} className="cta cta-primary px-3 py-2" aria-haspopup="dialog"><MenuIcon size={14} /> Index</button>
