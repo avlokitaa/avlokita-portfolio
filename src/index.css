@@ -61,8 +61,15 @@ body { @apply bg-ink text-parchment font-serif text-lg font-medium antialiased; 
 /* Giant condensed name: the portrait shows through the letters (falls back to a navy-to-crimson gradient) */
 .poster-name {
   font-family: var(--font-poster); text-transform: uppercase; line-height: .9; letter-spacing: .01em; color: transparent;
-  background-image: url('/portrait.jpg'), url('/portrait.png'), linear-gradient(140deg, #122345 15%, #9e1b32 90%);
-  /* Zoom and position the portrait so the face sits inside the letters: tune these two values for your photo */
-  background-size: 170% auto; background-position: 50% 35%;
+  /* Photo framing inside the letters.
+     --photo-zoom: width of the photo as "% auto". Smaller = more zoomed out (e.g. 65% auto), larger = closer (e.g. 120% auto), or "cover".
+     --photo-pos: "x y". A bigger second number moves the photo UP (shows more of its lower part); a smaller one moves it down. */
+  --photo-zoom: 78% auto;
+  --photo-pos: 50% 42%;
+  /* front photo (zoomed as above), then the same photo as a "cover" filler so zooming out never leaves gaps, then a gradient if no photo exists */
+  background-image: url('/portrait.jpg'), url('/portrait.png'), url('/portrait.jpg'), url('/portrait.png'), linear-gradient(140deg, #122345 15%, #9e1b32 90%);
+  background-size: var(--photo-zoom), var(--photo-zoom), cover, cover, cover;
+  background-position: var(--photo-pos);
+  background-repeat: no-repeat;
   -webkit-background-clip: text; background-clip: text;
 }
